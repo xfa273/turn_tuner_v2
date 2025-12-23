@@ -90,8 +90,8 @@ CLASSIC_TURNS = {
 CALC_PARAMS = {
     "dt": 1e-3,                    # 数値積分の刷み時間 [s]
     "min_acc_deg": 100,            # 最小角加速度 [deg/s²]
-    "max_acc_deg": 30000,          # 最大角加速度 [deg/s²]
-    "acc_step": 10,                # 角加速度の刷み幅（精度向上のため10に変更）
+    "max_acc_deg": 600000,         # 最大角加速度 [deg/s²]（高速機向けに上限拡大）
+    "acc_step": 5000,              # 角加速度の刷み幅（高速域を素早く探索）
     "min_rear_offset": 0,          # 最小後オフセット距離 [mm]
     "max_rear_offset": 180,        # 最大後オフセット距離 [mm]
     "rear_offset_step": 0.1,        # 後オフセット距離の刷み幅 [mm]

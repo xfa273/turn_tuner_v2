@@ -12,9 +12,23 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib
 
-# 日本語フォントの設定
-matplotlib.rcParams['font.family'] = 'MS Gothic'  # Windows用日本語フォント
-matplotlib.rcParams['font.sans-serif'] = ['MS Gothic']
+import matplotlib.font_manager as fm
+
+# クロスプラットフォーム日本語フォントの設定（Ubuntu/Windows/Mac対応のフォールバック）
+# 優先順に列挙し、システムに存在する最初のフォントを使用
+preferred_fonts = [
+    'Noto Sans CJK JP', 'Noto Sans JP',
+    'Yu Gothic', 'Meiryo', 'MS Gothic',
+    'Hiragino Sans', 'Hiragino Kaku Gothic Pro',
+    'IPAexGothic', 'IPAPGothic', 'TakaoGothic',
+    'Source Han Sans JP', 'Source Han Sans'
+]
+available_families = {f.name for f in fm.fontManager.ttflist}
+selected = next((f for f in preferred_fonts if f in available_families), None)
+
+# sans-serif にフォールバックリストを設定（先頭に選択済みフォントを置く）
+matplotlib.rcParams['font.family'] = 'sans-serif'
+matplotlib.rcParams['font.sans-serif'] = ([selected] if selected else []) + preferred_fonts + ['DejaVu Sans']
 matplotlib.rcParams['axes.unicode_minus'] = False  # マイナス記号の文字化け防止
 from functools import partial
 import multiprocessing as mp
